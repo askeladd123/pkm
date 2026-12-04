@@ -34,6 +34,14 @@ One powerful way of organizing data is hierarchical tags. This allows you to add
 
 Implementation explained in [[plan#tree-tags by folder]].
 
+## tree-tags: inheritance
+
+When a *tree-entry* links to a *log entry* A, tags are derived to it. But what about if another *log entry* B links to A again, does in get tags indirectly?
+
+I think this could allow interesting relations. But to avoid tags cascading out of control, and everyone having all tags after a while, a *tag weigth* may be introduced?
+
+This can be added in the future, but for now, just allow direct tags.
+
 ## tree-tags by folder
 
 To implement [[#tree-tags]], while still respecting the **functional goal** of **compatibility**, the file system will be used to add tags to notes. 
@@ -72,7 +80,9 @@ This store can grow indefinately. Probably not needed, but we will introduce sha
 
 **Name format**:
 - shard: year, like `2026/`
-- filename: timestamp on str format "%Y%m%d%H%m" + extension
+- filename: timestamp on str format "%Y%m%d%H%M" + extension
+  - if two are created the same minute, the most recent will be bumped a minute into the future
+  - we want short file names, so time zone will be locked to `Norway/Oslo UTC+1`
   - extension will most likely be markdown, see [[plan#markup]]
   - encrypted: extension can change based on encrytion [[plan#lock]]
 - example: `./log/2026/202612041601.md`
@@ -81,6 +91,8 @@ This can be linked to from everywhere, based on what linking solution is chosen:
 - wikilink example:
   - `[[202612041601]]`
   - `[[202612041601#my day]]`: with markdown heading
+
+The enties are immutable by convention, but this is not enforced. This is because the user may still want to do insignificant edits from the future, like fixing typos.
   
 ## honest notes
 
@@ -123,12 +135,12 @@ The different mechanisms working together in a project can exist on a physical l
 - engine
   - indexer
   - parser
-  - embedder
-  - lock
-  - markov linker
-  - validator
-  - search
-- frontend
+  - embedder: [[plan#semantic similarity]]
+  - lock: [[#lock]
+  - link manager: [[#link manager]]
+  - validator: enforce structure
+  - search: [[#search engine]]
+- frontend: [[#frontend]]
 - backend
 - cli
 
@@ -140,6 +152,8 @@ This choice may be dependant on programming language choice. Possible limitation
 - embedder: machine learning is often constrained to python.
 - parser: for markdown as notes-language, you may need a language with a good markdown parser.
 
+In the future, I want to create a plugin that helps this workflow, in my favorite text editor, Helix. Helix does not currently support plugins, but I will either use a fork, run custom commands from a binary, or switch to Kakoune.
+
 ## markup
 
 I think it is desirable that the markup language should be decoupled from the other mechanisms of this project. This is because we way want to change this in the future, and it should have minimal impact on the other mechanisms, except for maybe [[plan#linking mechanism]].
@@ -147,3 +161,24 @@ I think it is desirable that the markup language should be decoupled from the ot
 ## lock
 
 Some notes contain sensitive information, and are therefore encrypted. This is decided by the extension in the store [[plan#note store]].
+
+## frontend
+
+This would be a later step in the project, and will visualize the features, but only as a readonly page. A text editor will still be needed to edit the notes locally.
+
+## link manager
+
+This concept is currently unclear, but it would be interesting to run both health checks, analysis and visualization on the [[plan#web of links]]. This could be to warn about orphans or near-orphans, to discovers patterns in link web and for cool insights beyond just text. 
+
+## search engine
+
+Because notes are stored in a semi-opaque way, [[plan#note store]], in addition to links and tags a search engine should be made available.
+
+This should search by different concepts:
+- tags
+- headings
+- text content
+- semantic similarity [[plan#semantic similarity]]
+- related notes by link frequency [[plan#link manager]]
+
+This will help with linking related notes, and finding ideas quickly. It should put an emphasis on rarely used notes, so nothing is forgotten about.
