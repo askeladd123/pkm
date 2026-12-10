@@ -149,7 +149,7 @@ The different mechanisms working together in a project can exist on a physical l
 How we will organize [[plan#separation: abstract]] physically will have to be discussed.
 
 This choice may be dependant on programming language choice. Possible limitations that I can think of:
-- embedder: machine learning is often constrained to python.
+- embedder: machine learning is often constrained to python, while the vector search itself is easy to implement in whatever you want.
 - parser: for markdown as notes-language, you may need a language with a good markdown parser.
 
 In the future, I want to create a plugin that helps this workflow, in my favorite text editor, Helix. Helix does not currently support plugins, but I will either use a fork, run custom commands from a binary, or switch to Kakoune.
@@ -164,7 +164,7 @@ Some notes contain sensitive information, and are therefore encrypted. This is d
 
 ## frontend
 
-This would be a later step in the project, and will visualize the features, but only as a readonly page. A text editor will still be needed to edit the notes locally.
+This would be a later step in the project, and will visualize the features, but only as a readonly website. A text editor will still be needed to edit the notes locally.
 
 ## link manager
 

@@ -1,0 +1,3 @@
+
+[keys.normal]
+"'".i = ":insert-output nu /home/ask/prototype/pkm/helix/main.nu new wikilink"
