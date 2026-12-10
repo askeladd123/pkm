@@ -28,6 +28,13 @@ The way this will be handled are with these different concepts:
 - [[plan#web of links]]
 - [[plan#semantic similarity]]
 
+## enforcement
+
+Since this project puts concept first, enforcement is not strict.
+
+Below are soft rules:
+- [[plan#rules, direction]]
+
 ## tree-tags
 
 One powerful way of organizing data is hierarchical tags. This allows you to add multiple different tags to one note, as opposed to folders, where each note can only be in one folder at the time. In addition, the hierarchy tree allows you to group tags based on specificity, and also navigate tags with exatly the limitations of folder like structures. This means one tag can only be in one place at the time. In this case, the limitation is good. 
@@ -182,3 +189,15 @@ This should search by different concepts:
 - related notes by link frequency [[plan#link manager]]
 
 This will help with linking related notes, and finding ideas quickly. It should put an emphasis on rarely used notes, so nothing is forgotten about.
+
+## rules, direction
+
+Immutable cannot link to mutable.
+
+That means these are illegal:
+- log to tree
+- log to newer log
+
+These are legal:
+- tree to log
+- new log to old log
