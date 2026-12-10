@@ -21,6 +21,22 @@ def main [] {
   let parsed = parse-files | add-ids
   $parsed | create-log-entries
   $parsed | reject content | create-tree
+  copy-rest ($parsed.src_path | uniq)
+}
+
+def note-files [] {
+  glob $'($NOTES_OLD)/**/*.md' --exclude ['**/hemmelig/**']
+}
+
+# Copies notes that had no log entries into the tree unchanged
+def copy-rest [migrated: list<string>] {
+  for path in (note-files) {
+    let rel = $path | path relative-to $NOTES_OLD
+    if $rel in $migrated { continue }
+    let dest = $TREE | path join $rel
+    mkdir ($dest | path dirname)
+    cp $path $dest
+  }
 }
 
 def create-tree [] {
@@ -66,7 +82,7 @@ def add-ids [] {
 }
 
 def parse-files [] {
-  let results = glob $'($NOTES_OLD)/**/*.md' --exclude ['**/{lyrics,plan,data,hemmelig,mat,prosjekter}/**']
+  let results = note-files
     | each {|path|
         let rel = $path | path relative-to $NOTES_OLD
         parse-file $path
